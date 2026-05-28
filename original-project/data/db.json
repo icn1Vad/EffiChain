@@ -1,0 +1,118 @@
+{
+  "user": {
+    "name": "林一",
+    "balance": 36,
+    "points": 126,
+    "trust": 87,
+    "completed": 1,
+    "badges": [
+      "7 日坚持者",
+      "认真监督者"
+    ]
+  },
+  "challenges": [
+    {
+      "id": "ch_early_7",
+      "title": "连续早起 7 天",
+      "task": "每天 7:30 前上传起床照片和今日计划。",
+      "proofType": "文字 + 图片",
+      "days": 7,
+      "currentDay": 4,
+      "passedDays": 3,
+      "deposit": 7,
+      "status": "active",
+      "checkins": [
+        {
+          "day": 1,
+          "status": "passed",
+          "votes": 6,
+          "proof": "7:12 起床照片 + 今日计划"
+        },
+        {
+          "day": 2,
+          "status": "passed",
+          "votes": 5,
+          "proof": "7:20 起床照片 + 复盘"
+        },
+        {
+          "day": 3,
+          "status": "passed",
+          "votes": 5,
+          "proof": "7：21起床"
+        }
+      ]
+    },
+    {
+      "id": "ch_run_10",
+      "title": "10 天跑步计划",
+      "task": "每天完成 3 公里跑步并上传运动截图。",
+      "proofType": "运动截图",
+      "days": 10,
+      "currentDay": 5,
+      "passedDays": 4,
+      "deposit": 10,
+      "status": "active",
+      "checkins": [
+        {
+          "day": 1,
+          "status": "passed",
+          "votes": 7,
+          "proof": "3.2 公里截图"
+        },
+        {
+          "day": 2,
+          "status": "passed",
+          "votes": 6,
+          "proof": "3.5 公里截图"
+        },
+        {
+          "day": 3,
+          "status": "passed",
+          "votes": 5,
+          "proof": "3.1 公里截图"
+        },
+        {
+          "day": 4,
+          "status": "passed",
+          "votes": 6,
+          "proof": "3.4 公里截图"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rv_102",
+      "owner": "匿名挑战者 517",
+      "title": "无糖饮食挑战",
+      "day": 2,
+      "proof": "提交了三餐照片，晚餐饮料标签不清晰。",
+      "votes": {
+        "pass": 3,
+        "reject": 1,
+        "need": 1
+      }
+    },
+    {
+      "id": "rv_103",
+      "owner": "匿名挑战者 088",
+      "title": "每日写作 800 字",
+      "day": 8,
+      "proof": "提交了文档截图和字数统计，共 946 字。",
+      "votes": {
+        "pass": 4,
+        "reject": 0,
+        "need": 0
+      }
+    }
+  ],
+  "logs": [
+    "英语阅读 30 分钟 已完成 7 人审核流程，结果进入 48 小时申诉期。",
+    "你完成了 英语阅读 30 分钟 的匿名监督，投票为“通过”，留言：“认真啊”。",
+    "连续早起 7 天 第 3 天获得 5/7 票通过。",
+    "连续早起 7 天 第 3 天已提交打卡，等待 7 名陌生监督者审核。",
+    "系统创建了 Web2 MVP 后端账本：押金由平台账户托管，结算按 80% / 15% / 5% 执行。",
+    "连续早起 7 天挑战第 2 天获得 5 票通过，监督留言已记录。",
+    "10 天跑步计划第 4 天获得 6 票通过，等待第 5 天打卡。"
+  ]
+}

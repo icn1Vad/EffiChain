@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EffiChain</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">EC</div>
+          <div>
+            <h1>EffiChain</h1>
+            <p>押金目标社区</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="主导航">
+          <button class="nav-tab active" data-view="dashboard" type="button">
+            <span>概览</span>
+          </button>
+          <button class="nav-tab" data-view="create" type="button">
+            <span>创建挑战</span>
+          </button>
+          <button class="nav-tab" data-view="checkin" type="button">
+            <span>今日打卡</span>
+          </button>
+          <button class="nav-tab" data-view="review" type="button">
+            <span>监督任务</span>
+          </button>
+          <button class="nav-tab" data-view="profile" type="button">
+            <span>个人中心</span>
+          </button>
+        </nav>
+
+        <section class="rule-panel" aria-label="核心规则">
+          <div>
+            <span>挑战费率</span>
+            <strong>1 元 / 天</strong>
+          </div>
+          <div>
+            <span>审核规则</span>
+            <strong>7 审 5 过</strong>
+          </div>
+          <div>
+            <span>成功结算</span>
+            <strong>80% / 15% / 5%</strong>
+          </div>
+          <div>
+            <span>申诉期</span>
+            <strong>48 小时</strong>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Web2 MVP</p>
+            <h2 id="view-title">目标与监督概览</h2>
+          </div>
+          <div class="account-chip">
+            <span class="status-dot"></span>
+            <span id="current-user">林一</span>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard-view" aria-labelledby="view-title">
+          <div class="metrics-grid">
+            <article class="metric">
+              <span>进行中挑战</span>
+              <strong id="metric-active">0</strong>
+            </article>
+            <article class="metric">
+              <span>今日待审核</span>
+              <strong id="metric-reviews">0</strong>
+            </article>
+            <article class="metric">
+              <span>可用余额</span>
+              <strong id="metric-balance">0 元</strong>
+            </article>
+            <article class="metric">
+              <span>信誉分</span>
+              <strong id="metric-trust">0</strong>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">我的承诺</p>
+                  <h3>正在进行</h3>
+                </div>
+                <button class="text-button" data-view-link="create" type="button">新挑战</button>
+              </div>
+              <div class="challenge-list" id="active-challenges"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">待处理</p>
+                  <h3>监督队列</h3>
+                </div>
+                <button class="text-button" data-view-link="review" type="button">去审核</button>
+              </div>
+              <div class="review-list compact" id="review-preview"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="create-view">
+          <form class="form-panel" id="challenge-form">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">发起承诺</p>
+                <h3>创建押金挑战</h3>
+              </div>
+              <button class="primary-button" type="submit">创建</button>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                目标名称
+                <input id="goal-title" required maxlength="36" placeholder="例如：连续早起 7 天" />
+              </label>
+              <label>
+                挑战天数
+                <input id="goal-days" required min="1" max="60" type="number" value="7" />
+              </label>
+              <label>
+                每日任务
+                <textarea id="goal-task" required rows="4" placeholder="每天 7:30 前上传起床照片和今日计划"></textarea>
+              </label>
+              <label>
+                证明形式
+                <select id="goal-proof">
+                  <option value="文字 + 图片">文字 + 图片</option>
+                  <option value="运动截图">运动截图</option>
+                  <option value="学习记录截图">学习记录截图</option>
+                  <option value="视频证明">视频证明</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="settlement-preview" id="settlement-preview"></div>
+          </form>
+        </section>
+
+        <section class="view" id="checkin-view">
+          <div class="content-grid single">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">今日进度</p>
+                  <h3>提交打卡</h3>
+                </div>
+              </div>
+              <div id="checkin-list" class="challenge-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="review-view">
+          <div class="content-grid single">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">陌生人见证</p>
+                  <h3>监督任务</h3>
+                </div>
+                <button class="secondary-button" id="seed-review" type="button">补充任务</button>
+              </div>
+              <div class="review-list" id="review-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="profile-view">
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">账户</p>
+                  <h3>余额与信誉</h3>
+                </div>
+                <div class="button-group">
+                  <button class="secondary-button" id="top-up-balance" type="button">模拟充值</button>
+                  <button class="secondary-button" id="reset-demo" type="button">重置演示</button>
+                </div>
+              </div>
+              <div class="profile-grid">
+                <div>
+                  <span>可用余额</span>
+                  <strong id="profile-balance">0 元</strong>
+                </div>
+                <div>
+                  <span>监督积分</span>
+                  <strong id="profile-points">0</strong>
+                </div>
+                <div>
+                  <span>信誉分</span>
+                  <strong id="profile-trust">0</strong>
+                </div>
+                <div>
+                  <span>完成挑战</span>
+                  <strong id="profile-completed">0</strong>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">成就</p>
+                  <h3>虚拟徽章</h3>
+                </div>
+              </div>
+              <div class="badge-list" id="badge-list"></div>
+            </section>
+          </div>
+
+          <section class="panel log-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">透明记录</p>
+                <h3>结算与申诉</h3>
+              </div>
+            </div>
+            <div class="activity-log" id="activity-log"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="challenge-template">
+      <article class="challenge-card">
+        <div class="challenge-top">
+          <div>
+            <h4></h4>
+            <p></p>
+          </div>
+          <span class="status-pill"></span>
+        </div>
+        <div class="progress-track">
+          <span></span>
+        </div>
+        <div class="challenge-meta"></div>
+        <div class="challenge-actions"></div>
+      </article>
+    </template>
+
+    <template id="review-template">
+      <article class="review-card">
+        <div>
+          <p class="eyebrow"></p>
+          <h4></h4>
+          <p class="review-proof"></p>
+        </div>
+        <textarea rows="3" placeholder="留下鼓励、建议或审核理由"></textarea>
+        <div class="vote-row">
+          <button class="pass-button" type="button">通过</button>
+          <button class="reject-button" type="button">不通过</button>
+          <button class="need-button" type="button">需补充</button>
+        </div>
+      </article>
+    </template>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
